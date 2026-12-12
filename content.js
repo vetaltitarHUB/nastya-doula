@@ -10,6 +10,7 @@ window.C = {
   cta: "Записаться на знакомство",
   ctaNote: "15 минут, бесплатно. Отвечу лично в течение дня.",
   tg: "https://t.me/nastasya_doula",
+  leadUrl: "",  // адрес веб-приложения бота (Apps Script) — вставить после запуска бота
   tgName: "@nastasya_doula",
   pay: "",  // ссылка на оплату курса «Йога для таза» (WayForPay / Банка Monobank) — ждём от Насти; пока кнопка ведёт в Telegram
   phone: "+380631410493",
@@ -73,12 +74,16 @@ window.C = {
   options: ["Знакомство (бесплатно)", "Подготовка к ЕРПКС", "Сопровождение родов", "Консультация", "Просто вопрос"]
 };
 
-// Общая отправка формы (макет: заявка не уходит, показываем ответ)
+// Общая отправка формы. Если задан C.leadUrl (адрес бота-приёмника), заявка уходит Насте в Telegram.
 window.leadSubmit = function (form) {
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    var out = form.querySelector("[data-out]");
-    if (out) out.textContent = "Заявка принята. Настя ответит в течение дня. (Это макет — заявка пока никуда не отправляется.)";
-    form.querySelector("button").disabled = true;
+    var out = form.querySelector("[data-out]"), btn = form.querySelector("button"), url = (window.C && window.C.leadUrl) || "";
+    var f = new FormData(form);
+    if (!url) { if (out) out.textContent = "Заявка принята. Настя ответит в течение дня. (Это макет — заявка пока никуда не отправляется.)"; btn.disabled = true; return; }
+    btn.disabled = true; if (out) out.textContent = "Отправляю…";
+    fetch(url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ name: f.get("n") || f.get("name") || "", contact: f.get("c") || "", topic: f.get("w") || "", msg: f.get("m") || f.get("msg") || "" }) })
+      .then(function () { if (out) out.textContent = "Спасибо! Заявка отправлена. Настя ответит в течение дня."; })
+      .catch(function () { btn.disabled = false; if (out) out.textContent = "Не получилось отправить. Напишите Насте в Telegram: " + (window.C && window.C.tg || ""); });
   });
 };
