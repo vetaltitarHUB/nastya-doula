@@ -13,7 +13,8 @@ window.C = {
   tgName: "@nastasya_doula",
   pay: "",  // ссылка на оплату курса «Йога для таза» (WayForPay / Банка Monobank) — ждём от Насти; пока кнопка ведёт в Telegram
   phone: "+380631410493",
-  insta: "https://www.instagram.com/nastasyabarykina/",
+  insta: "https://www.instagram.com/nastjawolik/",
+  socials: [["YouTube", "https://www.youtube.com/@NastjaWolik"], ["Facebook", "https://www.facebook.com/profile.php?id=61597280529966"], ["Pinterest", "https://www.pinterest.com/nastjawolik/"], ["Threads", "https://www.threads.com/@nastjawolik"]],
   trust: [
     ["7 лет рядом с женщинами", "беременность, роды и после"],
     ["После кесарева родила сама — дважды", "естественно, без вмешательств"],
