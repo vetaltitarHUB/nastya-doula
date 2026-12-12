@@ -83,8 +83,22 @@ window.leadSubmit = function (form) {
     var f = new FormData(form);
     if (!url) { if (out) out.textContent = "Заявка принята. Настя ответит в течение дня. (Это макет — заявка пока никуда не отправляется.)"; btn.disabled = true; return; }
     btn.disabled = true; if (out) out.textContent = "Отправляю…";
-    fetch(url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ name: f.get("n") || f.get("name") || "", contact: f.get("c") || "", topic: f.get("w") || "", msg: f.get("m") || f.get("msg") || "" }) })
+    fetch(url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ name: f.get("n") || f.get("name") || "", contact: f.get("c") || "", topic: f.get("w") || "", msg: f.get("m") || f.get("msg") || "", src: (window.C && window.C.src) || "" }) })
       .then(function () { if (out) out.textContent = "Спасибо! Заявка отправлена. Настя ответит в течение дня."; })
       .catch(function () { btn.disabled = false; if (out) out.textContent = "Не получилось отправить. Напишите Насте в Telegram: " + (window.C && window.C.tg || ""); });
   });
 };
+
+// Малозаметный счётчик посетителей: считает 1 раз в сутки на браузер, без cookies. Источник — из ?src= в ссылке.
+(function () {
+  try {
+    var q = new URLSearchParams(location.search), src = (q.get("src") || sessionStorage.getItem("src") || "").replace(/[^\w.-]/g, "").slice(0, 20);
+    if (src) sessionStorage.setItem("src", src); window.C = window.C || {}; window.C.src = src;
+    var url = window.C.leadUrl; if (!url) return;
+    var day = new Date().toISOString().slice(0, 10), seen = localStorage.getItem("seen") === day;
+    fetch(url + "?" + (seen ? "count=1" : "visit=1&src=" + encodeURIComponent(src)), { redirect: "follow" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { localStorage.setItem("seen", day); var el = document.getElementById("vc"); if (el && d && d.n >= 0) el.textContent = "👁 " + d.n; })
+      .catch(function () {});
+  } catch (e) {}
+})();

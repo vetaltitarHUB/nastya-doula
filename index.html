@@ -251,7 +251,7 @@ document.getElementById("foot").innerHTML = `<div class="wrap" id="services">
   <div class="bottom">
     <div><b class="fname">${e(C.name)}</b><br>${e(C.role)}. ${e(C.where)}</div>
     <div class="msgr"><a class="btn" href="#form">Записаться на знакомство</a><a class="btn" href="${C.bot}">Написать боту</a><a class="btn alt" href="${C.tg}">Telegram</a><a class="btn alt" href="${C.insta}">Instagram</a>${C.socials.map(x => `<a class="btn alt" href="${x[1]}" rel="noopener">${x[0]}</a>`).join("")}<a class="btn alt" href="tel:${C.phone}">${e(C.phone)}</a></div>
-  </div></div>`;
+  </div><div id="vc" title="Посетителей" style="text-align:center;font-size:11px;opacity:.45;margin-top:10px"></div></div>`;
 document.querySelectorAll("[data-svc]").forEach(a => a.addEventListener("click", () => {
   const sel = document.querySelector("#app form select"); if (!sel) return;
   let o = [...sel.options].find(x => x.text === a.dataset.svc);
