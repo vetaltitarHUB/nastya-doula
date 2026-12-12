@@ -10,6 +10,7 @@ window.C = {
   cta: "Записаться на знакомство",
   ctaNote: "15 минут, бесплатно. Отвечу лично в течение дня.",
   tg: "https://t.me/nastasya_doula",
+  bot: "https://t.me/NastjaWolikbot",
   leadUrl: "https://script.google.com/macros/s/AKfycby4WqNaODZvl90Xsr9JgjkN94e_8AoLbNNTzHaVsrof6G9Egl3SZd4cIBCG1Hamsi1Y/exec",  // адрес веб-приложения бота (Apps Script) — вставить после запуска бота
   tgName: "@nastasya_doula",
   pay: "",  // ссылка на оплату курса «Йога для таза» (WayForPay / Банка Monobank) — ждём от Насти; пока кнопка ведёт в Telegram
